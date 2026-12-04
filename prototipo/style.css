@@ -1,0 +1,246 @@
+/* Palette da CLAUDE.md */
+:root {
+  --red: #e80505;
+  --text: #1c0101;
+  --bg: #fff;
+  --border: #ececec;
+  --muted: #6b5a5a;
+  --active-bg: rgba(232, 5, 5, 0.8); /* #e80505 con opacità 80% */
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-bottom: 32px;
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  margin: 8px 0 16px;
+  text-align: center;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Card */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  background: var(--bg);
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.session-card {
+  text-align: center;
+}
+
+.timer {
+  font-size: clamp(2.6rem, 14vw, 4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0 16px;
+}
+
+/* Bottoni */
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 2px solid var(--red);
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.05s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-stop {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--red);
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--text);
+  border-color: #cfcfcf;
+}
+
+.btn-small {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.actions .btn {
+  flex: 1 1 160px;
+}
+
+/* Serie */
+.series-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+
+.series-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.series {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  transition: background 0.2s ease;
+}
+
+.series.active {
+  background: var(--active-bg);
+  border-color: transparent;
+}
+
+.series-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.series-name {
+  font-weight: 600;
+}
+
+.series-time {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.series-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Risultati */
+.results h2 {
+  margin-bottom: 12px;
+}
+
+.result-row,
+.result-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-block {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.result-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.result-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-row strong {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layout più largo su desktop */
+@media (min-width: 640px) {
+  .app {
+    padding-top: 32px;
+  }
+
+  .series {
+    flex-wrap: nowrap;
+  }
+}

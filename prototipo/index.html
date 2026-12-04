@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sessione di allenamento - Prototipo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Sessione di allenamento</h1>
+    </header>
+
+    <!-- Sessione generale -->
+    <section class="card session-card" aria-labelledby="session-title">
+      <h2 id="session-title" class="label">Sessione generale</h2>
+      <p id="session-timer" class="timer">00:00:00</p>
+      <div class="actions">
+        <button id="session-start" class="btn btn-start">Inizia sessione</button>
+        <button id="session-end" class="btn btn-stop" disabled>Termina sessione</button>
+      </div>
+    </section>
+
+    <!-- Serie -->
+    <section class="card" aria-labelledby="series-title">
+      <div class="series-header">
+        <h2 id="series-title">Serie</h2>
+        <button id="add-series" class="btn btn-small btn-start" disabled>+ Aggiungi serie</button>
+      </div>
+      <p id="empty-msg" class="hint">Inizia la sessione e aggiungi una serie.</p>
+      <ul id="series-list" class="series-list"></ul>
+    </section>
+
+    <!-- Risultati -->
+    <section id="results" class="card results" hidden aria-labelledby="results-title">
+      <h2 id="results-title">Risultati</h2>
+
+      <div class="result-row">
+        <span>1) Tempo totale sessione generale</span>
+        <strong id="res-session">00:00:00</strong>
+      </div>
+
+      <div class="result-block">
+        <span>2) Tempo singola serie</span>
+        <ul id="res-series-list" class="result-list"></ul>
+      </div>
+
+      <div class="result-row">
+        <span>3) Tempo totale serie (senza pause)</span>
+        <strong id="res-series-total">00:00:00</strong>
+      </div>
+
+      <button id="reset" class="btn btn-start btn-full">Nuova sessione</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
